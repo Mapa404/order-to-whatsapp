@@ -42,14 +42,20 @@ a { color: inherit; }
 .skip:focus { top: 8px; }
 
 /* ---------- Encabezado ---------- */
-.top { background: var(--negro); color: #fff; }
+.top { background: #000; color: #fff; position: relative; z-index: 21; }
 .top__inner {
   max-width: var(--ancho); margin: 0 auto; padding: 14px 18px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand__logo { display: block; width: 34px; height: 37px; }
-.brand__name { font: 700 15px/1.2 var(--tit); letter-spacing: .02em; }
+/* Logo en un cuadrado negro que cuelga del encabezado, como en la web original */
+.brand__box {
+  flex: none; width: 76px; height: 82px; margin: -14px 0 -40px; background: #000;
+  display: grid; place-items: center; padding-top: 8px;
+}
+.brand__logo { display: block; width: 40px; height: 43px; }
+@media (min-width: 640px) { .brand__box { width: 92px; height: 96px; margin-bottom: -48px; } .brand__logo { width: 46px; height: 50px; } }
+.brand__name { font: 700 15px/1.2 var(--tit); letter-spacing: .01em; white-space: nowrap; }
 .status {
   margin: 0; font-size: 13px; font-weight: 500; padding: 5px 10px; border-radius: 999px;
   background: #2a2a28; color: #e9e6dc; white-space: nowrap; display: flex; align-items: center; gap: 6px;
@@ -58,7 +64,7 @@ a { color: inherit; }
 .status.abierto::before { background: #3ecf6e; }
 
 /* ---------- Intro ---------- */
-.intro { max-width: var(--ancho); margin: 0 auto; padding: 26px 18px 8px; }
+.intro { max-width: var(--ancho); margin: 0 auto; padding: 56px 18px 8px; }
 .intro h1 { font-size: clamp(28px, 7vw, 36px); font-weight: 800; }
 .pasos { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; color: var(--gris); font-size: 15px; }
 .pasos li { display: flex; gap: 10px; align-items: flex-start; }

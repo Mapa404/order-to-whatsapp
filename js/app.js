@@ -60,7 +60,7 @@
     const e = estadoLocal();
     const el = $("#estado");
     el.classList.toggle("abierto", e.abierto);
-    el.textContent = e.abierto ? "Abierto ahora" : "Cerrado";
+    el.textContent = e.abierto ? "Abierto" : "Cerrado";
     el.title = e.abierto ? "" : e.texto;
     $("#pedido-nota").textContent = e.abierto
       ? "Todavía no ves precios: te los confirmamos por WhatsApp junto con la demora."
