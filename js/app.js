@@ -36,7 +36,8 @@
   const etiquetaUnidad = (it) => (it.unidad === "porción" ? "Por porción" : it.unidad === "unidad" ? "Por unidad" : "");
 
   /* ---------- Estado ---------- */
-  let pedido = store.get("bp-pedido", []);
+  // descarta productos guardados que ya no están en la carta
+  let pedido = store.get("bp-pedido", []).filter((l) => l && itemById[l.itemId]);
   const guardar = () => store.set("bp-pedido", pedido);
 
   /* ---------- Horarios ---------- */
