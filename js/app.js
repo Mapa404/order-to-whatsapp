@@ -30,7 +30,10 @@
     return typeof it.grupos === "string" ? D.plantillas[it.grupos] || [] : it.grupos;
   };
   const esConfigurable = (it, cat) => cat.tipo === "pizza" || gruposDe(it).length > 0;
-  const nombreCompleto = (it, cat) => (cat.prefijo ? `${cat.prefijo} ${it.nombre.charAt(0).toLowerCase()}${it.nombre.slice(1)}` : it.nombre);
+  const nombreCompleto = (it, cat) =>
+    (cat.prefijo ? `${cat.prefijo} ${it.nombre.charAt(0).toLowerCase()}${it.nombre.slice(1)}` : it.nombre) +
+    (it.unidad === "porción" ? " · porción" : "");
+  const etiquetaUnidad = (it) => (it.unidad === "porción" ? "Por porción" : it.unidad === "unidad" ? "Por unidad" : "");
 
   /* ---------- Estado ---------- */
   let pedido = store.get("bp-pedido", []);
@@ -113,6 +116,7 @@
     if (it.turno === "noche") tags.push('<span class="tag">Noche</span>');
     if (it.comen) tags.push(`<span class="tag tag--neutro">Comen ${esc(it.comen)}</span>`);
     if (it.nuevo) tags.push('<span class="tag">Nueva</span>');
+    if (it.unidad) tags.push(`<span class="tag tag--neutro">${etiquetaUnidad(it)}</span>`);
     const precio = it.price != null ? `<p class="item__precio">${plata(it.price)}</p>` : "";
     return `<li class="item" data-item="${it.id}" data-buscar="${esc(norm(it.nombre + " " + (it.desc || "") + " " + cat.nombre))}">
       <div class="item__txt">
@@ -593,7 +597,7 @@
           : `<button type="button" class="mas" data-smas="${id}" aria-label="Agregar ${esc(nombre)}">+ Agregar</button>`;
       return `<li class="sug sug--${t.tipo}">
         <span class="sug__icono">${ICONOS[t.tipo]}</span>
-        <span class="sug__tipo">${t.label}</span>
+        <span class="sug__tipo">${t.label}${item.unidad ? ` · ${item.unidad}` : ""}</span>
         <p class="sug__nombre">${esc(item.nombre.replace(/^Cerveza /, ""))}</p>
         ${accion}
       </li>`;
