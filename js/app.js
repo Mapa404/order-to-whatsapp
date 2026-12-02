@@ -272,6 +272,13 @@
         <p class="error" data-error></p>
       </fieldset>`;
     }
+    if (g.tipo === "select") {
+      return `<div class="grupo" data-grupo="${g.id}" data-tipo="select" ${g.requerido ? "data-requerido" : ""}>
+        <label class="grupo__label" for="g-${g.id}">${esc(g.label)} ${req}</label>
+        <select id="g-${g.id}"><option value="">Elegí una opción</option>${g.opciones.map((o) => `<option>${esc(o)}</option>`).join("")}</select>
+        <p class="error" data-error></p>
+      </div>`;
+    }
     if (g.tipo === "texto") {
       return `<div class="grupo" data-grupo="${g.id}" data-tipo="texto" ${g.requerido ? "data-requerido" : ""}>
         <label class="grupo__label" for="g-${g.id}">${esc(g.label)} ${req}</label>
@@ -374,6 +381,7 @@
       const g = $(`[data-grupo="${gid}"]`);
       if (!g) return;
       if (g.dataset.tipo === "texto") $("input", g).value = v;
+      else if (g.dataset.tipo === "select") $("select", g).value = v;
       else if (g.dataset.tipo === "cantidad") Object.entries(v).forEach(([iid, n]) => { const o = $(`[data-cant="${iid}"]`, g); if (o) o.textContent = n; });
       else $$("input", g).forEach((i) => { i.checked = Array.isArray(v) ? v.includes(i.value) : i.value === v; });
     });
@@ -439,14 +447,18 @@
       if (tipo === "radio") {
         const v = ($("input:checked", g) || {}).value;
         if (!v && g.hasAttribute("data-requerido")) marcarError(errEl, "Elegí una opción.");
-        if (v) { raw[gid] = v; detalles.push(`${def.label.replace(/^¿|\?$/g, "")}: ${v}`); }
+        if (v) { raw[gid] = v; detalles.push(`${def.msg || def.label.replace(/^¿|\?$/g, "")}: ${v}`); }
       } else if (tipo === "check") {
         const vs = $$("input:checked", g).map((i) => i.value);
         if (vs.length) { raw[gid] = vs; detalles.push(`${vs.length > 1 ? "Extras" : "Extra"}: ${vs.join(", ")}`); }
+      } else if (tipo === "select") {
+        const v = $("select", g).value;
+        if (!v && g.hasAttribute("data-requerido")) marcarError(errEl, "Falta elegir una opción de la lista.");
+        if (v) { raw[gid] = v; detalles.push(`${def.msg || def.label}: ${v}`); }
       } else if (tipo === "texto") {
         const v = $("input", g).value.trim();
         if (!v && g.hasAttribute("data-requerido")) marcarError(errEl, "Completá este dato.");
-        if (v) { raw[gid] = v; detalles.push(`${def.label.replace(/^¿|\?$/g, "")}: ${v}`); }
+        if (v) { raw[gid] = v; detalles.push(`${def.msg || def.label.replace(/^¿|\?$/g, "")}: ${v}`); }
       } else if (tipo === "cantidad") {
         const total = +g.dataset.total;
         const cants = {};

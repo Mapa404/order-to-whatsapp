@@ -29,9 +29,11 @@ window.BOUTIQUE = {
       nombre: "Promos",
       items: [
         { id: "pm1", nombre: "Tarta individual con mix de verdes", turno: "mediodia",
-          grupos: [{ id: "sabor", label: "¿De qué sabor querés la tarta?", tipo: "texto", requerido: true, placeholder: "Ej.: jamón y queso" }] },
+          grupos: [{ id: "sabor", label: "Elegí el sabor de la tarta", msg: "Sabor", tipo: "select", requerido: true,
+            opciones: ["Jamón y muzzarella", "Panceta y puerro a la crema", "Verdura, salsa blanca y muzzarella", "Zapallo y hongos", "Brócoli a los 4 quesos"] }] },
         { id: "pm2", nombre: "Ensalada a elegir", turno: "mediodia",
-          grupos: [{ id: "ensalada", label: "Elegí la ensalada", tipo: "radio", requerido: true, desdeCategoria: "ensaladas" }] },
+          grupos: [{ id: "ensalada", label: "Elegí la ensalada", msg: "Ensalada", tipo: "radio", requerido: true,
+            opciones: ["Clásica", "Caesar", "Capresse", "Azul", "Tuna", "Crocante"] }] },
         { id: "pm3", nombre: "3 empanadas o canastitas", turno: "mediodia",
           grupos: [{ id: "empas", label: "Elegí 3 gustos", tipo: "cantidad", total: 3, desdeCategorias: ["empanadas", "canastitas"] }] },
         { id: "pm4", nombre: "Hamburguesa completa con papas fritas", turno: "mediodia" },
