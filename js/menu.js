@@ -19,7 +19,7 @@ window.BOUTIQUE = {
   ],
 
   // Cards que se muestran siempre en "Tu pedido" (ids de la carta)
-  sugeridos: ["b1", "b5", "po4", "b2", "b6", "po3", "b7", "po1"],
+  sugeridos: ["b1", "b5", "po4", "b2", "b6", "po1", "b7", "po5"],
 
   pagos: ["Efectivo", "Mercado Pago (QR)", "Tarjeta de débito", "Tarjeta de crédito"],
 
@@ -261,7 +261,6 @@ window.BOUTIQUE = {
         { id: "po1", unidad: "unidad", nombre: "Copa mousse de chocolate", desc: "Corazón de dulce de leche, nueces y merenguitos" },
         { id: "po2", unidad: "unidad", nombre: "Flan casero",
           grupos: [{ id: "con", label: "¿Con qué?", tipo: "radio", requerido: false, opciones: ["Solo", "Con crema", "Con dulce de leche", "Mixto"] }] },
-        { id: "po3", unidad: "unidad", nombre: "Brownie con helado", desc: "Salsa de chocolate, helado de crema y merenguitos" },
         { id: "po4", unidad: "porción", nombre: "Chocotorta" },
         { id: "po5", unidad: "porción", nombre: "Almendrado", desc: "Con salsa Charlotte" }
       ]
