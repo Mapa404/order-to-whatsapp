@@ -179,6 +179,16 @@
     $$(".seccion").forEach((s) => io.observe(s));
   }
 
+  // La barra de categorías se pone negra cuando queda fija arriba
+  function observarBarra() {
+    const marca = $("#cats-marca");
+    if (!marca || !("IntersectionObserver" in window)) return;
+    const ioBarra = new IntersectionObserver(([e]) => {
+      $(".cats").classList.toggle("fija", !e.isIntersecting && e.boundingClientRect.top < 0);
+    });
+    ioBarra.observe(marca);
+  }
+
   // Buscador
   function buscar(q) {
     const t = norm(q.trim());
@@ -216,6 +226,7 @@
     const n = pedido.reduce((a, l) => a + l.qty, 0);
     const barra = $("#barra");
     barra.hidden = n === 0;
+    document.body.classList.toggle("con-pedido", n > 0);
     $("#barra-cant").textContent = n;
     $("#abrir-pedido").setAttribute("aria-label", `Ver mi pedido, ${n} ${n === 1 ? "producto" : "productos"}`);
     if (pop) { barra.classList.remove("pop"); void barra.offsetWidth; barra.classList.add("pop"); }
@@ -790,11 +801,26 @@
     if ($("#buscar").value) { $("#buscar").value = ""; buscar(""); }
   });
 
+  /* ---------- Volver arriba ---------- */
+  const btnArriba = $("#arriba");
+  let tickArriba = false;
+  window.addEventListener("scroll", () => {
+    if (tickArriba) return;
+    tickArriba = true;
+    requestAnimationFrame(() => { const ver = window.scrollY >= 700; btnArriba.hidden = !ver; document.body.classList.toggle("arriba-on", ver); tickArriba = false; });
+  }, { passive: true });
+  btnArriba.addEventListener("click", () => {
+    const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: suave ? "smooth" : "auto" });
+    $("#intro-titulo").focus({ preventScroll: true });
+  });
+
   /* ---------- Inicio ---------- */
   pintarCarta();
   pintarEstado();
   pintarBarra();
   observarSecciones();
+  observarBarra();
   setInterval(pintarEstado, 60000);
   // Abre directo el pedido si llegan con #pedido (por ejemplo, desde un recordatorio)
   if (location.hash === "#pedido" && pedido.length) abrirPedido();

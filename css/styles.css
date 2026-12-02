@@ -96,6 +96,12 @@ a { color: inherit; }
   padding: 10px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--linea); color: var(--tinta);
 }
 .cats__list a[aria-current="true"] { background: var(--negro); color: #fff; border-color: var(--negro); }
+/* Cuando la barra queda fija arriba, pasa a negro como el encabezado */
+.cats { transition: background-color .2s ease, border-color .2s ease; }
+.cats.fija { background: #000; backdrop-filter: none; border-bottom-color: #000; }
+.cats.fija .cats__search input { border-color: #000; }
+.cats.fija .cats__list a { border-color: #fff; }
+.cats.fija .cats__list a[aria-current="true"] { background: var(--oro); border-color: var(--oro); color: #000; }
 
 /* ---------- Carta ---------- */
 .carta { max-width: var(--ancho); margin: 0 auto; padding: 4px 18px 20px; outline: none; }
@@ -135,7 +141,7 @@ a { color: inherit; }
 .pie__firma { margin-top: 14px !important; }
 
 /* ---------- Barra inferior ---------- */
-.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); pointer-events: none; }
+.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); pointer-events: none; transition: padding-right .2s ease; }
 .barra__btn {
   pointer-events: auto; width: 100%; max-width: calc(var(--ancho) - 36px); margin: 0 auto; display: flex; align-items: center; gap: 12px;
   height: 56px; padding: 0 18px; border: 0; border-radius: 16px; background: var(--negro); color: #fff;
@@ -145,6 +151,24 @@ a { color: inherit; }
 .barra__cant { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px; background: var(--oro); color: var(--negro); display: grid; place-items: center; font-size: 14px; }
 .barra.pop .barra__btn { animation: pop .35s ease; }
 @keyframes pop { 40% { transform: scale(1.03); } }
+
+/* Volver arriba: se ubica sobre la barra del pedido cuando está visible */
+.arriba {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 31;
+  width: 48px; height: 48px; border-radius: 50%; border: 0; background: #000; color: #fff;
+  display: grid; place-items: center; box-shadow: var(--sombra); transition: bottom .2s ease, opacity .2s ease;
+}
+.arriba:hover { background: #2a2a28; }
+/* Con pedido: se alinea con la barra, a su derecha, sin tapar la carta */
+body.con-pedido .arriba { bottom: calc(12px + env(safe-area-inset-bottom)); width: 56px; height: 56px; border-radius: 16px; }
+@media (max-width: 799px) {
+  body.con-pedido.arriba-on .barra { padding-right: 84px; }
+}
+@media (min-width: 800px) {
+  .arriba { right: 24px; bottom: 24px; }
+  body.con-pedido .arriba { bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+#intro-titulo:focus { outline: none; }
 
 /* ---------- Botones ---------- */
 .btn {
