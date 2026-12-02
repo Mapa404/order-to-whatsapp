@@ -266,7 +266,7 @@
       const type = g.tipo === "radio" ? "radio" : "checkbox";
       return `<fieldset class="grupo" data-grupo="${g.id}" data-tipo="${g.tipo}" ${g.requerido ? "data-requerido" : ""}>
         <legend>${esc(g.label)} ${req}</legend>
-        <div class="opciones${ops.length <= 4 && ops.every((o) => o.length < 22) ? " opciones--2" : ""}">
+        <div class="opciones${ops.length === 3 && ops.every((o) => o.length < 8) ? " opciones--3" : ops.length <= 4 && ops.every((o) => o.length < 22) ? " opciones--2" : ""}">
           ${ops.map((o) => `<label class="opcion"><input type="${type}" name="g-${g.id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}
         </div>
         <p class="error" data-error></p>
@@ -363,7 +363,7 @@
       html = gruposDe(item).map(htmlGrupo).join("");
     }
     html += `<div class="grupo"><label class="grupo__label" for="g-nota">¿Alguna aclaración? <span class="grupo__req">Opcional</span></label>
-      <input class="texto-libre" id="g-nota" placeholder="${cat.tipo === "pizza" ? "Ej.: bien cocida, sin aceitunas" : "Ej.: sin cebolla"}"></div>`;
+      <input class="texto-libre" id="g-nota" placeholder="${cat.tipo === "pizza" ? "Ej.: bien cocida, sin aceitunas" : cat.id === "bebidas" ? "Ej.: bien fría" : cat.id === "postres" ? "Ej.: con cuchara aparte" : "Ej.: sin cebolla"}"></div>`;
     $("#hoja-body").innerHTML = html;
 
     if (cat.tipo === "pizza") { pintarDivisiones(hojaCtx.sel); pintarSlots(hojaCtx.sel); }
@@ -438,6 +438,7 @@
 
     const raw = {};
     const detalles = [];
+    let sufijo = "";
     $$("[data-grupo]", $("#hoja-body")).forEach((g) => {
       const tipo = g.dataset.tipo;
       const gid = g.dataset.grupo;
@@ -447,7 +448,7 @@
       if (tipo === "radio") {
         const v = ($("input:checked", g) || {}).value;
         if (!v && g.hasAttribute("data-requerido")) marcarError(errEl, "Elegí una opción.");
-        if (v) { raw[gid] = v; detalles.push(`${def.msg || def.label.replace(/^¿|\?$/g, "")}: ${v}`); }
+        if (v) { raw[gid] = v; if (def.enNombre) sufijo += ` · ${v}`; else detalles.push(`${def.msg || def.label.replace(/^¿|\?$/g, "")}: ${v}`); }
       } else if (tipo === "check") {
         const vs = $$("input:checked", g).map((i) => i.value);
         if (vs.length) { raw[gid] = vs; detalles.push(`${vs.length > 1 ? "Extras" : "Extra"}: ${vs.join(", ")}`); }
@@ -478,7 +479,7 @@
       return null;
     }
     if (nota) detalles.push(`Aclaración: ${nota}`);
-    return { itemId: item.id, nombre: nombreCompleto(item, cat), detalles, sel: { raw, nota } };
+    return { itemId: item.id, nombre: nombreCompleto(item, cat) + sufijo, detalles, sel: { raw, nota } };
   }
 
   hoja.addEventListener("change", (e) => {

@@ -269,15 +269,15 @@ window.BOUTIQUE = {
     {
       id: "bebidas",
       nombre: "Bebidas",
-      nota: "Si querés un tamaño en particular, aclaralo al final del pedido.",
+      
       items: [
-        { id: "b1", nombre: "Coca-Cola" },
-        { id: "b2", nombre: "Coca-Cola Zero" },
-        { id: "b3", nombre: "Aquarius" },
-        { id: "b4", nombre: "Bonaqua" },
-        { id: "b5", nombre: "Cerveza Stella Artois" },
-        { id: "b6", nombre: "Cerveza Quilmes" },
-        { id: "b7", nombre: "Cerveza Corona" }
+        { id: "b1", nombre: "Coca-Cola", grupos: "gaseosa" },
+        { id: "b2", nombre: "Coca-Cola Zero", grupos: "gaseosa" },
+        { id: "b3", nombre: "Aquarius", grupos: "gaseosa" },
+        { id: "b4", nombre: "Bonaqua", grupos: "gaseosa" },
+        { id: "b5", nombre: "Cerveza Stella Artois", grupos: "cerveza" },
+        { id: "b6", nombre: "Cerveza Quilmes", grupos: "cerveza" },
+        { id: "b7", nombre: "Cerveza Corona", grupos: "cerveza" }
       ]
     }
   ],
@@ -290,6 +290,8 @@ window.BOUTIQUE = {
     hamburguesa: [{ id: "extra", label: "Extra", tipo: "check", opciones: ["Doble carne"] }],
     ensalada: [{ id: "extra", label: "¿Le agregamos algo?", tipo: "check", opciones: ["Pollo", "Atún", "Varitas de pollo crocantes"] }],
     guarnicion: [{ id: "guar", label: "Guarnición", tipo: "radio", requerido: true, opciones: ["Papas noisette", "Puré", "Arroz blanco", "Papas bastón", "Ensalada de 3 gustos"] }],
+    gaseosa: [{ id: "tam", label: "Tamaño", enNombre: true, tipo: "radio", requerido: true, opciones: ["Lata", "1 L", "1,5 L"] }],
+    cerveza: [{ id: "tam", label: "Tamaño", enNombre: true, tipo: "radio", requerido: true, opciones: ["Lata", "1 L"] }],
     salsa: [{ id: "salsa", label: "Salsa", tipo: "radio", requerido: false, opciones: ["La de la receta", "Fileto", "Blanca", "Rosa", "Oliva", "Manteca", "Boloñesa", "4 quesos", "Salteado de vegetales"] }]
   }
 };
