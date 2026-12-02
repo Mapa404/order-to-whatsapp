@@ -7,12 +7,25 @@ HTML, CSS y JavaScript puro. Sin frameworks, sin dependencias y sin compilar: se
 ## Archivos
 
 ```
-index.html          estructura, SEO y Open Graph
+index.html          estructura, SEO, Open Graph y datos estructurados
+404.html            página de error con link a la carta
 css/styles.css      estilos (mobile first)
 js/menu.js          LA CARTA: productos, horarios, WhatsApp, medios de pago
+js/i18n.js          textos en español e inglés (interfaz y carta)
 js/app.js           lógica: armado de pizzas, carrito, formulario y mensaje
-img/                favicon, ícono de iPhone e imagen para compartir (og.png)
+img/                logo, íconos e imagen para compartir (og-image.png)
+favicon.ico, site.webmanifest, robots.txt, sitemap.xml
 ```
+
+En línea: https://order-to-whatsapp.vercel.app (cada push a `main` se publica solo en Vercel).
+
+## Idiomas
+
+La web tiene selector ES | EN en el encabezado. La primera vez usa el idioma del navegador y después recuerda la elección.
+
+- Textos de la interfaz: `js/i18n.js`, en `ui.es` y `ui.en`.
+- Carta en inglés: `js/i18n.js`, en `carta`, con el texto exacto en español como clave. Si un plato no tiene traducción, se muestra igual que en español.
+- **El mensaje de WhatsApp sale siempre en español.** Si el cliente usó la web en inglés, el mensaje lo avisa para que le respondan en inglés.
 
 ## Cómo subirla al servidor de Boutique
 
@@ -23,7 +36,7 @@ img/                favicon, ícono de iPhone e imagen para compartir (og.png)
 
 WordPress no se toca: una carpeta real dentro de `public_html` tiene prioridad sobre las páginas de WordPress.
 
-Si se usa otra dirección, hay que actualizar las URL de `canonical` y `og:` en `index.html`.
+Las URL de `canonical`, `og:`, `twitter:`, `robots.txt`, `sitemap.xml` y el JSON-LD apuntan a `https://order-to-whatsapp.vercel.app/`. Si se publica en otra dirección (por ejemplo `boutiquedepizzas.com.ar/pedidos/`), hay que reemplazar ese dominio en esos archivos.
 
 ## Qué se edita y dónde
 

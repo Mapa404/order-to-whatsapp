@@ -6,6 +6,7 @@
   --gris: #5f5d57;
   --gris-claro: #8a877f;
   --linea: #e6e2d8;
+  --borde-campo: #8c8678; /* 3:1 sobre blanco (WCAG 1.4.11) */
   --fondo: #faf8f3;
   --blanco: #ffffff;
   --oro: #948a54;
@@ -22,6 +23,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 130px; }
 body {
   margin: 0;
@@ -56,18 +58,37 @@ a { color: inherit; }
 .brand__logo { display: block; width: 40px; height: 43px; }
 @media (min-width: 640px) { .brand__box { width: 92px; height: 96px; margin-bottom: -48px; } .brand__logo { width: 46px; height: 50px; } }
 .brand__name { font: 700 15px/1.2 var(--tit); letter-spacing: .01em; white-space: nowrap; }
-.status {
-  margin: 0; font-size: 13px; font-weight: 500; padding: 5px 10px; border-radius: 999px;
-  background: #2a2a28; color: #e9e6dc; white-space: nowrap; display: flex; align-items: center; gap: 6px;
+@media (max-width: 379px) {
+  .top__inner { padding-inline: 14px; gap: 8px; }
+  .brand { gap: 8px; }
+  .brand__box { width: 64px; }
+  .brand__name { font-size: 13px; white-space: normal; max-width: 9ch; }
 }
-.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gris-claro); }
-.status.abierto::before { background: #3ecf6e; }
+
+/* Selector de idioma */
+.idioma { display: flex; border: 1px solid #555; border-radius: 10px; overflow: hidden; flex: none; }
+.idioma button {
+  min-width: 44px; height: 36px; border: 0; background: transparent; color: #d6d3ca;
+  font: 700 13px/1 var(--tit); letter-spacing: .04em;
+}
+.idioma button + button { border-left: 1px solid #555; }
+.idioma button[aria-pressed="true"] { background: var(--oro); color: #000; }
+.idioma button:hover:not([aria-pressed="true"]) { background: #222; color: #fff; }
+.idioma button:focus-visible { outline-offset: -3px; outline-color: #fff; }
+.status {
+  display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 6px 12px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--linea); color: var(--tinta); font-size: 14px; font-weight: 500;
+}
+.status::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #9a958a; }
+.status.abierto::before { background: #1f9d55; }
 
 /* ---------- Intro ---------- */
 .intro { max-width: var(--ancho); margin: 0 auto; padding: 56px 18px 8px; }
 .intro h1 { font-size: clamp(28px, 7vw, 36px); font-weight: 800; }
 .pasos { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; color: var(--gris); font-size: 15px; }
 .pasos li { display: flex; gap: 10px; align-items: flex-start; }
+.pasos b { font-weight: 400; }
+#main:focus { outline: none; }
 .pasos span {
   flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
   background: var(--oro-suave); color: var(--oro-texto); font: 700 12px/1 var(--tit); margin-top: 1px;
@@ -83,7 +104,7 @@ a { color: inherit; }
 .cats__search { max-width: var(--ancho); margin: 0 auto; padding: 0 18px; position: relative; }
 .cats__search svg { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); color: var(--gris-claro); }
 .cats__search input {
-  width: 100%; height: 44px; border: 1px solid var(--linea); border-radius: 12px; background: #fff;
+  width: 100%; height: 44px; border: 1.5px solid var(--borde-campo); border-radius: 12px; background: #fff;
   padding: 0 14px 0 40px; font-size: 16px;
 }
 .cats__list {
@@ -224,7 +245,7 @@ dialog::backdrop { background: rgba(19, 19, 19, .55); }
   border: 1.5px solid var(--linea); border-radius: 12px; background: #fff; font-weight: 500;
 }
 .opcion span::before {
-  content: ""; flex: none; width: 18px; height: 18px; border: 2px solid var(--gris-claro); border-radius: 50%;
+  content: ""; flex: none; width: 18px; height: 18px; border: 2px solid var(--borde-campo); border-radius: 50%;
 }
 .opcion input[type="checkbox"] + span::before { border-radius: 5px; }
 .opcion input:checked + span { border-color: var(--negro); background: var(--oro-suave); }
@@ -248,7 +269,7 @@ dialog::backdrop { background: rgba(19, 19, 19, .55); }
 .slot label { display: flex; align-items: center; gap: 8px; font: 600 14px/1.2 var(--tit); margin-bottom: 6px; }
 .slot__punto { width: 22px; height: 22px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 12px; }
 select, .campo input, .campo textarea, .texto-libre {
-  width: 100%; min-height: 48px; border: 1.5px solid var(--linea); border-radius: 12px; background: #fff;
+  width: 100%; min-height: 48px; border: 1.5px solid var(--borde-campo); border-radius: 12px; background: #fff;
   padding: 10px 14px; font-size: 16px;
 }
 select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23131313' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
@@ -275,10 +296,11 @@ select:focus, .campo input:focus, .campo textarea:focus, .texto-libre:focus { bo
   .pedido { width: 640px; height: min(860px, 92dvh); max-height: 92dvh; margin: auto; border-radius: 22px; }
 }
 .pedido__wrap { display: flex; flex-direction: column; height: 100%; max-height: inherit; }
-.pedido__head { display: flex; align-items: center; gap: 8px; padding: 14px 12px; background: #fff; border-bottom: 1px solid var(--linea); }
+.pedido__head { display: flex; align-items: center; gap: 8px; padding: 14px 12px; background: #000; color: #fff; }
 .pedido__head h2 { font-size: 20px; font-weight: 800; }
-.volver { width: 44px; height: 44px; border: 0; background: transparent; border-radius: 50%; display: grid; place-items: center; }
-.volver:hover { background: #f0efec; }
+.volver { width: 44px; height: 44px; border: 0; background: transparent; color: #fff; border-radius: 50%; display: grid; place-items: center; }
+.volver:hover { background: #2a2a28; }
+.volver:focus-visible { outline-color: #fff; }
 .pedido__body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px 24px; overscroll-behavior: contain; }
 .pedido__body > .btn--linea { width: 100%; margin-top: 12px; min-height: 48px; }
 .pedido__foot { padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--linea); }

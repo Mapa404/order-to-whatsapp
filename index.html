@@ -1,28 +1,34 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hacé tu pedido · Boutique de Pizzas</title>
-  <meta name="description" content="Armá tu pedido de Boutique de Pizzas: pizzas por gustos, empanadas, canastitas, promos y más. Lo mandás por WhatsApp y te confirmamos precio y demora.">
-  <meta name="theme-color" content="#131313">
-  <link rel="canonical" href="https://boutiquedepizzas.com.ar/pedidos/">
+  <title>Pedí pizzas y empanadas por WhatsApp · Boutique de Pizzas</title>
+  <meta name="description" content="Armá tu pedido de Boutique de Pizzas desde el celu: pizzas de hasta 4 gustos, empanadas, canastitas y promos. Lo mandás por WhatsApp y te confirmamos precio y demora.">
+  <meta name="author" content="Mapa Bianchi">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://order-to-whatsapp.vercel.app/">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Boutique de Pizzas">
-  <meta property="og:title" content="Hacé tu pedido · Boutique de Pizzas">
-  <meta property="og:description" content="Elegí tus gustos, armá el pedido y mandalo por WhatsApp. Te confirmamos precio y demora.">
-  <meta property="og:url" content="https://boutiquedepizzas.com.ar/pedidos/">
-  <meta property="og:image" content="https://boutiquedepizzas.com.ar/pedidos/img/og.png">
+  <meta property="og:title" content="Armá tu pedido y mandalo por WhatsApp · Boutique de Pizzas">
+  <meta property="og:description" content="Pizzas de hasta 4 gustos, empanadas, canastitas y promos. Elegí, mandalo por WhatsApp y te confirmamos precio y demora.">
+  <meta property="og:url" content="https://order-to-whatsapp.vercel.app/">
+  <meta property="og:image" content="https://order-to-whatsapp.vercel.app/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Boutique de Pizzas: hacé tu pedido por WhatsApp">
+  <meta property="og:image:alt" content="Logo de Boutique de Pizzas con el texto: Armá tu pedido y mandalo por WhatsApp">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Armá tu pedido y mandalo por WhatsApp · Boutique de Pizzas">
+  <meta name="twitter:description" content="Pizzas de hasta 4 gustos, empanadas, canastitas y promos. Elegí, mandalo por WhatsApp y te confirmamos precio y demora.">
+  <meta name="twitter:image" content="https://order-to-whatsapp.vercel.app/img/og-image.png">
 
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,69 +38,96 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "Boutique de Pizzas",
-    "servesCuisine": ["Pizza", "Empanadas", "Argentina"],
-    "telephone": "+54 11 4546-2400",
-    "address": { "@type": "PostalAddress", "streetAddress": "Ciudad de la Paz 3206", "addressLocality": "Ciudad Autónoma de Buenos Aires", "addressCountry": "AR" },
-    "url": "https://boutiquedepizzas.com.ar",
-    "hasMenu": "https://boutiquedepizzas.com.ar/menu/",
-    "acceptsReservations": true
+    "@graph": [
+      {
+        "@type": "Restaurant",
+        "@id": "https://boutiquedepizzas.com.ar/#restaurant",
+        "name": "Boutique de Pizzas",
+        "servesCuisine": ["Pizza", "Empanadas", "Argentina"],
+        "telephone": "+54 11 4546-2400",
+        "address": { "@type": "PostalAddress", "streetAddress": "Ciudad de la Paz 3206", "addressLocality": "Ciudad Autónoma de Buenos Aires", "addressCountry": "AR" },
+        "url": "https://boutiquedepizzas.com.ar",
+        "hasMenu": "https://boutiquedepizzas.com.ar/menu/",
+        "acceptsReservations": true,
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "12:00", "closes": "15:30" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "19:00", "closes": "23:30" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday", "Sunday"], "opens": "19:00", "closes": "23:59" }
+        ],
+        "potentialAction": {
+          "@type": "OrderAction",
+          "target": "https://order-to-whatsapp.vercel.app/",
+          "deliveryMethod": ["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "http://purl.org/goodrelations/v1#DeliveryModePickUp"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "name": "Pedidos · Boutique de Pizzas",
+        "url": "https://order-to-whatsapp.vercel.app/",
+        "inLanguage": ["es-AR", "en"],
+        "publisher": { "@id": "https://boutiquedepizzas.com.ar/#restaurant" },
+        "creator": { "@type": "Person", "name": "Mapa Bianchi", "url": "https://mapabianchi.online" }
+      }
+    ]
   }
   </script>
 </head>
 <body>
-  <a class="skip" href="#carta">Saltar a la carta</a>
+  <a class="skip" href="#main" data-i18n="skip">Saltar a la carta</a>
 
   <header class="top">
     <div class="top__inner">
-      <a class="brand" href="https://boutiquedepizzas.com.ar" aria-label="Boutique de Pizzas, ir a la web">
+      <a class="brand" href="https://boutiquedepizzas.com.ar" aria-label="Boutique de Pizzas, ir a la web" data-i18n-aria="brand.aria">
         <span class="brand__box"><img class="brand__logo" src="img/logo.svg" alt="" width="40" height="43"></span>
         <span class="brand__name">Boutique de Pizzas</span>
       </a>
-      <p class="status" id="estado" role="status"></p>
+      <div class="idioma" role="group" aria-label="Idioma" data-i18n-aria="lang.group">
+        <button type="button" data-lang="es" aria-pressed="true" aria-label="Ver en español" data-i18n-aria="lang.es"><span aria-hidden="true">ES</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="Ver en inglés" data-i18n-aria="lang.en"><span aria-hidden="true">EN</span></button>
+      </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="intro" aria-labelledby="intro-titulo">
-      <h1 id="intro-titulo" tabindex="-1">Armá tu pedido</h1>
+      <h1 id="intro-titulo" tabindex="-1" data-i18n="intro.titulo">Armá tu pedido</h1>
+      <p class="status" id="estado" role="status"></p>
       <ol class="pasos">
-        <li><span>1</span>Elegí lo que quieras de la carta.</li>
-        <li><span>2</span>Completá tus datos de entrega.</li>
-        <li><span>3</span>Mandalo por WhatsApp y te confirmamos precio y demora.</li>
+        <li><span aria-hidden="true">1</span><b data-i18n="intro.p1">Elegí lo que quieras de la carta.</b></li>
+        <li><span aria-hidden="true">2</span><b data-i18n="intro.p2">Completá tus datos de entrega.</b></li>
+        <li><span aria-hidden="true">3</span><b data-i18n="intro.p3">Mandalo por WhatsApp y te confirmamos precio y demora.</b></li>
       </ol>
     </section>
 
     <div id="cats-marca" aria-hidden="true"></div>
-    <nav class="cats" aria-label="Categorías de la carta">
+    <nav class="cats" aria-label="Categorías de la carta" data-i18n-aria="nav.aria">
       <div class="cats__search">
-        <label for="buscar" class="sr-only">Buscar en la carta</label>
+        <label for="buscar" class="sr-only" data-i18n="buscar.label">Buscar en la carta</label>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.41 1.41-4.24-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
-        <input id="buscar" type="search" placeholder="Buscar: fugazzeta, humita, milanesa…" autocomplete="off">
+        <input id="buscar" type="search" placeholder="Buscar: fugazzeta, humita, milanesa…" data-i18n-ph="buscar.ph" autocomplete="off">
       </div>
       <ul class="cats__list" id="cats"></ul>
     </nav>
 
-    <div id="carta" class="carta" tabindex="-1"></div>
-    <p class="vacio" id="sin-resultados" hidden>No encontramos nada con ese nombre. Probá con otra palabra.</p>
+    <div id="carta" class="carta"></div>
+    <p class="vacio" id="sin-resultados" role="status" hidden data-i18n="buscar.vacio">No encontramos nada con ese nombre. Probá con otra palabra.</p>
   </main>
 
   <footer class="pie">
-    <p><strong>Boutique de Pizzas</strong> · Ciudad de la Paz 3206, CABA · <a href="tel:+541145462400">4546-2400</a></p>
-    <p>Mediodía: lunes a sábado de 12 a 15:30 h · Noche: lunes a jueves de 19 a 23:30 h, viernes a domingo de 19 a 0 h</p>
-    <p class="pie__firma">Diseñado por <a href="https://mapabianchi.online" target="_blank" rel="noopener">Mapa Bianchi</a></p>
+    <p><strong>Boutique de Pizzas</strong> · <span data-i18n="pie.dir">Ciudad de la Paz 3206, CABA</span> · <a href="tel:+541145462400">4546&#8209;2400</a></p>
+    <p data-i18n="pie.horarios">Mediodía: lunes a sábado de 12 a 15:30 h · Noche: lunes a jueves de 19 a 23:30 h, viernes a domingo de 19 a 0 h</p>
+    <p class="pie__firma"><span data-i18n="pie.firma">Diseñado por</span> <a href="https://mapabianchi.online" target="_blank" rel="noopener">Mapa Bianchi</a></p>
   </footer>
 
-  <button type="button" class="arriba" id="arriba" aria-label="Volver arriba" hidden>
+  <button type="button" class="arriba" id="arriba" aria-label="Volver arriba" data-i18n-aria="arriba" hidden>
     <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
   <!-- Barra del pedido -->
   <div class="barra" id="barra" hidden>
     <button type="button" class="barra__btn" id="abrir-pedido">
-      <span class="barra__cant" id="barra-cant">0</span>
-      <span>Ver mi pedido</span>
+      <span class="barra__cant" id="barra-cant" aria-hidden="true">0</span>
+      <span data-i18n="barra.ver">Ver mi pedido</span>
       <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
@@ -102,106 +135,106 @@
   <!-- Hoja de opciones del producto -->
   <dialog class="hoja" id="hoja" aria-labelledby="hoja-titulo">
     <form method="dialog" class="hoja__form" id="hoja-form" novalidate>
-      <header class="hoja__head">
+      <div class="hoja__head">
         <div>
           <p class="hoja__cat" id="hoja-cat"></p>
-          <h2 id="hoja-titulo"></h2>
+          <h2 id="hoja-titulo">Producto</h2>
           <p class="hoja__desc" id="hoja-desc"></p>
         </div>
-        <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
-      </header>
+        <button type="button" class="cerrar" data-cerrar aria-label="Cerrar" data-i18n-aria="aria.cerrar">×</button>
+      </div>
       <div class="hoja__body" id="hoja-body"></div>
-      <footer class="hoja__foot">
-        <div class="stepper" aria-label="Cantidad">
-          <button type="button" data-paso="-1" aria-label="Restar uno">−</button>
+      <div class="hoja__foot">
+        <div class="stepper" role="group" aria-label="Cantidad" data-i18n-aria="aria.cantidadHoja">
+          <button type="button" data-paso="-1" aria-label="Restar uno" data-i18n-aria="aria.restar">−</button>
           <output id="hoja-cant" aria-live="polite">1</output>
-          <button type="button" data-paso="1" aria-label="Sumar uno">+</button>
+          <button type="button" data-paso="1" aria-label="Sumar uno" data-i18n-aria="aria.sumar">+</button>
         </div>
         <button type="submit" class="btn btn--primario" id="hoja-ok">Agregar al pedido</button>
-      </footer>
+      </div>
     </form>
   </dialog>
 
   <!-- Pedido + datos -->
   <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
     <div class="pedido__wrap">
-      <header class="pedido__head">
-        <button type="button" class="volver" data-cerrar aria-label="Volver a la carta">
+      <div class="pedido__head">
+        <button type="button" class="volver" data-cerrar aria-label="Volver a la carta" data-i18n-aria="aria.volver">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <h2 id="pedido-titulo">Tu pedido</h2>
-      </header>
+        <h2 id="pedido-titulo" data-i18n="pedido.titulo">Tu pedido</h2>
+      </div>
 
       <div class="pedido__body">
         <ul class="lista" id="lista"></ul>
-        <button type="button" class="btn btn--linea" data-cerrar>+ Agregar algo más</button>
+        <button type="button" class="btn btn--linea" data-cerrar data-i18n="pedido.mas">+ Agregar algo más</button>
 
         <section class="sugeridos" id="sugeridos" aria-labelledby="sug-titulo" hidden>
-          <h3 id="sug-titulo">¿Le sumás algo para tomar o de postre?</h3>
+          <h3 id="sug-titulo" data-i18n="sug.titulo">¿Le sumás algo para tomar o de postre?</h3>
           <ul class="sug__fila"></ul>
         </section>
 
         <form id="datos" class="datos" novalidate>
-          <h3>¿Cómo lo recibís?</h3>
+          <h3 data-i18n="datos.como">¿Cómo lo recibís?</h3>
           <fieldset class="segmento">
-            <legend class="sr-only">Forma de entrega</legend>
-            <label><input type="radio" name="entrega" value="Delivery" checked><span>Delivery</span></label>
-            <label><input type="radio" name="entrega" value="Retiro en el local"><span>Retiro en el local</span></label>
+            <legend class="sr-only" data-i18n="datos.entrega">Forma de entrega</legend>
+            <label><input type="radio" name="entrega" value="Delivery" checked><span data-i18n="datos.delivery">Delivery</span></label>
+            <label><input type="radio" name="entrega" value="Retiro en el local"><span data-i18n="datos.retiro">Retiro en el local</span></label>
           </fieldset>
 
-          <h3>Tus datos</h3>
+          <h3 data-i18n="datos.tus">Tus datos</h3>
           <div class="campo">
-            <label for="f-nombre">Nombre</label>
-            <input id="f-nombre" name="nombre" autocomplete="name" required>
+            <label for="f-nombre" data-i18n="datos.nombre">Nombre</label>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required aria-describedby="e-nombre">
             <p class="error" id="e-nombre"></p>
           </div>
           <div class="campo">
-            <label for="f-tel">Teléfono</label>
-            <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="11 1234-5678">
+            <label for="f-tel" data-i18n="datos.tel">Teléfono</label>
+            <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="11 1234-5678" aria-describedby="e-tel">
             <p class="error" id="e-tel"></p>
           </div>
 
           <div id="bloque-direccion">
             <div class="campo">
-              <label for="f-dir">Dirección</label>
-              <input id="f-dir" name="direccion" autocomplete="address-line1" required placeholder="Calle y número">
+              <label for="f-dir" data-i18n="datos.dir">Dirección</label>
+              <input id="f-dir" type="text" name="direccion" autocomplete="address-line1" required placeholder="Calle y número" data-i18n-ph="datos.dir.ph" aria-describedby="e-dir">
               <p class="error" id="e-dir"></p>
             </div>
             <div class="fila">
               <div class="campo">
-                <label for="f-depto">Piso / depto <span class="opc">(opcional)</span></label>
-                <input id="f-depto" name="depto" autocomplete="address-line2">
+                <label for="f-depto"><span data-i18n="datos.depto">Piso / depto</span> <span class="opc" data-i18n="datos.opc">(opcional)</span></label>
+                <input id="f-depto" type="text" name="depto" autocomplete="address-line2">
               </div>
               <div class="campo">
-                <label for="f-barrio">Barrio <span class="opc">(opcional)</span></label>
-                <input id="f-barrio" name="barrio" autocomplete="address-level2">
+                <label for="f-barrio"><span data-i18n="datos.barrio">Barrio</span> <span class="opc" data-i18n="datos.opc">(opcional)</span></label>
+                <input id="f-barrio" type="text" name="barrio" autocomplete="address-level2">
               </div>
             </div>
             <div class="campo">
-              <label for="f-entre">Entre calles o referencia <span class="opc">(opcional)</span></label>
-              <input id="f-entre" name="referencia">
+              <label for="f-entre"><span data-i18n="datos.ref">Entre calles o referencia</span> <span class="opc" data-i18n="datos.opc">(opcional)</span></label>
+              <input id="f-entre" type="text" name="referencia">
             </div>
           </div>
-          <p class="aviso" id="aviso-retiro" hidden>Te esperamos en Ciudad de la Paz 3206. Te avisamos por WhatsApp cuando esté listo.</p>
+          <p class="aviso" id="aviso-retiro" hidden data-i18n="datos.retiroAviso">Te esperamos en Ciudad de la Paz 3206. Te avisamos por WhatsApp cuando esté listo.</p>
 
           <div class="campo">
-            <label for="f-pago">¿Cómo pagás?</label>
+            <label for="f-pago" data-i18n="datos.pago">¿Cómo pagás?</label>
             <select id="f-pago" name="pago"></select>
           </div>
           <div class="campo">
-            <label for="f-nota">Aclaraciones <span class="opc">(opcional)</span></label>
-            <textarea id="f-nota" name="aclaraciones" rows="2" placeholder="Ej.: timbre que no anda, pagar con $20.000, bien cocida…"></textarea>
+            <label for="f-nota"><span data-i18n="datos.nota">Aclaraciones</span> <span class="opc" data-i18n="datos.opc">(opcional)</span></label>
+            <textarea id="f-nota" name="aclaraciones" rows="2" placeholder="Ej.: timbre que no anda, pagar con $20.000…" data-i18n-ph="datos.nota.ph"></textarea>
           </div>
         </form>
       </div>
 
-      <footer class="pedido__foot">
-        <p class="pedido__nota" id="pedido-nota">Todavía no ves precios: te los confirmamos por WhatsApp junto con la demora.</p>
+      <div class="pedido__foot">
+        <p class="pedido__nota" id="pedido-nota"></p>
         <button type="submit" form="datos" class="btn btn--wa" id="enviar">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 1.8a8.13 8.13 0 1 1-4.2 15.1l-.3-.18-3.07.9.92-2.98-.2-.31A8.12 8.12 0 0 1 12.04 3.8Zm-3.2 4.06c-.17 0-.45.06-.69.32-.23.26-.9.88-.9 2.15s.92 2.5 1.05 2.67c.13.17 1.8 2.85 4.43 3.88 2.19.86 2.63.69 3.1.65.48-.05 1.54-.63 1.76-1.24.21-.6.21-1.13.15-1.24-.06-.1-.23-.17-.49-.3-.26-.13-1.54-.76-1.78-.85-.24-.08-.41-.13-.58.13-.17.26-.67.84-.82 1.01-.15.17-.3.2-.56.07-.26-.13-1.1-.4-2.09-1.29-.77-.69-1.3-1.54-1.44-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.17.04-.32-.02-.45-.07-.13-.57-1.42-.8-1.94-.2-.5-.42-.43-.58-.44h-.5Z"/></svg>
-          Enviar pedido por WhatsApp
+          <span data-i18n="enviar">Enviar pedido por WhatsApp</span>
         </button>
-      </footer>
+      </div>
     </div>
   </dialog>
 
@@ -210,18 +243,19 @@
     <div class="listo__icono" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="36" height="36"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <h2 id="listo-titulo">¡Listo! Ya casi está</h2>
-    <p>Danos unos minutos y te escribimos por WhatsApp con el precio y el tiempo estimado de entrega.</p>
-    <p class="listo__chico">Si no se abrió WhatsApp o no mandaste el mensaje, podés volver a intentarlo.</p>
+    <h2 id="listo-titulo" data-i18n="listo.titulo">¡Listo! Ya casi está</h2>
+    <p data-i18n="listo.p">Danos unos minutos y te escribimos por WhatsApp con el precio y el tiempo estimado de entrega.</p>
+    <p class="listo__chico" data-i18n="listo.chico">Si no se abrió WhatsApp o no mandaste el mensaje, podés volver a intentarlo.</p>
     <div class="listo__acciones">
-      <a class="btn btn--linea" id="reabrir" href="#" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>
-      <button type="button" class="btn btn--primario" id="nuevo">Hacer otro pedido</button>
+      <a class="btn btn--linea" id="reabrir" href="#" target="_blank" rel="noopener" data-i18n="listo.reabrir">Abrir WhatsApp de nuevo</a>
+      <button type="button" class="btn btn--primario" id="nuevo" data-i18n="listo.nuevo">Hacer otro pedido</button>
     </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/menu.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

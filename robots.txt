@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://order-to-whatsapp.vercel.app/sitemap.xml
