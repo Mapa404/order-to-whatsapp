@@ -6,7 +6,9 @@
  */
 window.BOUTIQUE = {
   nombre: "Boutique de Pizzas",
-  whatsapp: "5491167273720", // +54 9 11 6727-3720
+  // En la demo (vercel.app) los pedidos van al WhatsApp de Mapa (+54 9 11 5644-8492)
+  // para no llenar de mensajes de prueba a Boutique. Instalada en su dominio, va al de Boutique.
+  whatsapp: /\.vercel\.app$/.test(location.hostname) ? "5491156448492" : "5491167273720", // Boutique: +54 9 11 6727-3720
   telefono: "4546-2400",
   direccion: "Ciudad de la Paz 3206, CABA",
   web: "https://boutiquedepizzas.com.ar",
