@@ -157,26 +157,54 @@
     if (tenia) { const b = $("[data-sumar], [data-abrir]", accion); if (b) b.focus(); }
   }
 
-  // Chip activo según la sección visible
+  // Chip activo según la sección visible.
+  // Toma la última sección cuyo título ya pasó por debajo de la barra fija,
+  // así siempre hay una categoría encendida mientras se scrollea.
+  let spyActual = null;
+  let spyPendiente = false;
+  let spyListo = false;
+  function spyMarcar(id) {
+    const chips = $$("#cats a");
+    const a = chips.find((c) => c.dataset.cat === id);
+    if (id === spyActual && a && a.getAttribute("aria-current") === "true") return;
+    spyActual = id;
+    chips.forEach((c) => c.removeAttribute("aria-current"));
+    if (!a) return;
+    a.setAttribute("aria-current", "true");
+    // mueve solo la fila de categorías, sin tocar el scroll de la página
+    const lista = $("#cats");
+    const rLista = lista.getBoundingClientRect();
+    const rChip = a.getBoundingClientRect();
+    const destino = lista.scrollLeft + (rChip.left - rLista.left) - (rLista.width - rChip.width) / 2;
+    lista.scrollTo({ left: Math.max(0, destino), behavior: "smooth" });
+  }
+  function spyRevisar() {
+    spyPendiente = false;
+    const visibles = $$(".seccion").filter((s) => s.offsetParent !== null); // sin las ocultas por la búsqueda
+    if (!visibles.length) return;
+    const barra = $(".cats");
+    // una sección cuenta como "actual" cuando su título llega al 40% superior de la pantalla
+    const corte = Math.max((barra ? barra.getBoundingClientRect().bottom : 0) + 24, window.innerHeight * 0.4);
+    let elegida = visibles[0];
+    for (const s of visibles) {
+      if (s.getBoundingClientRect().top <= corte) elegida = s; else break;
+    }
+    // al llegar al final de la página, se enciende la última categoría
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) elegida = visibles[visibles.length - 1];
+    spyMarcar(elegida.id.replace("cat-", ""));
+  }
+  // Chip activo según la sección visible: la última sección cuyo título
+  // ya pasó por debajo de la barra fija, así siempre hay una categoría encendida.
   function observarSecciones() {
-    if (!("IntersectionObserver" in window)) return;
-    const chips = {};
-    $$("#cats a").forEach((a) => { chips[a.dataset.cat] = a; });
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const id = e.target.id.replace("cat-", "");
-        Object.values(chips).forEach((a) => a.removeAttribute("aria-current"));
-        const a = chips[id];
-        if (a) {
-          a.setAttribute("aria-current", "true");
-          // mueve solo la fila de categorías, sin tocar el scroll de la página
-          const lista = $("#cats");
-          lista.scrollTo({ left: a.offsetLeft - (lista.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
-        }
-      });
-    }, { rootMargin: "-140px 0px -60% 0px" });
-    $$(".seccion").forEach((s) => io.observe(s));
+    spyActual = null;
+    if (!spyListo) {
+      spyListo = true;
+      window.addEventListener("scroll", () => {
+        if (!spyPendiente) { spyPendiente = true; requestAnimationFrame(spyRevisar); }
+      }, { passive: true });
+      window.addEventListener("resize", spyRevisar);
+    }
+    spyRevisar();
   }
 
   // La barra de categorías se pone negra cuando queda fija arriba
